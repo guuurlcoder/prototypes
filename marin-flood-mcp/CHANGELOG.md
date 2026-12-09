@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+- Added the draft Marin MCP server security standard (`MCP-SECURITY-STANDARD.md`, proposed for `marin-digital-standards/security/mcp.md`). Built from NSA's MCP guidance, the MCP specification (2025-11-25) and the existing Marin security standard.
+- SECURITY.md now records conformance with that standard, requirement by requirement, with exceptions.
+- Blocked outbound requests are logged as their own security event (MCP-G3). Audit records carry the server version (MCP-G1).
+- `marin.yml` declares data tier P.
+
 ## 0.2.0 (2026-12-08)
 
 Security hardening against NSA's MCP security guidance (May 2026) and launch documentation.

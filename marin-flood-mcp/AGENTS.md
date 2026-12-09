@@ -2,6 +2,10 @@
 
 Rules for anyone, human or AI agent, changing this server.
 
+## Standard
+
+Every change must keep this server meeting the [Marin MCP server security standard](../MCP-SECURITY-STANDARD.md) at data tier P. Update the conformance table in SECURITY.md when a requirement's status changes.
+
 ## Never
 
 - Add a tool that writes, sends, deletes or changes anything. Every tool stays read-only.

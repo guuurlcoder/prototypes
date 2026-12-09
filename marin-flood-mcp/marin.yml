@@ -8,6 +8,8 @@ project:
   owner: TBD
   audience: staff
   status: alpha
+  # Data tier under the Marin MCP security standard: P (public data only)
+  mcp-tier: P
 
 deployment:
   # Runs on the user's own computer over stdio. No hosted endpoint yet: see docs/LAUNCH.md.

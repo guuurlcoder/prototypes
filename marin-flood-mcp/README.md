@@ -5,7 +5,7 @@ An MCP server that lets Claude, or any MCP-capable AI assistant, answer flood qu
 - **Status:** Alpha prototype, the first MCP server in MarinOS
 - **Audience:** Staff
 - **Data:** Public only (NOAA, NWS, FEMA, US Census, Marin County GIS), with no API keys and no county systems
-- **Brief:** [PROJECT-BRIEF.md](PROJECT-BRIEF.md). Security: [SECURITY.md](SECURITY.md). Launch checklist: [docs/LAUNCH.md](docs/LAUNCH.md). Sources: [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md)
+- **Brief:** [PROJECT-BRIEF.md](PROJECT-BRIEF.md). Security: [SECURITY.md](SECURITY.md), measured against the draft [Marin MCP server security standard](../MCP-SECURITY-STANDARD.md) (data tier P). Launch checklist: [docs/LAUNCH.md](docs/LAUNCH.md). Sources: [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md)
 
 It informs; it does not warn. Every answer names its sources and points to 911 and AlertMarin.
 

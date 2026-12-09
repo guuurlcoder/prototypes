@@ -1,6 +1,6 @@
 {
   "name": "marin-flood-mcp-server",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Prototype MCP server for Marin County flood conditions, built only on public data",
   "type": "module",
   "bin": {

@@ -6,6 +6,8 @@
  * - Error messages a model can act on, without echoing upstream bodies.
  */
 
+import { audit } from "./guard.js";
+
 // NWS asks every client to identify itself with contact details. Set MARIN_FLOOD_USER_AGENT in production,
 // e.g. "marin-flood-mcp-server/0.2 (digital-services@example.gov)".
 const USER_AGENT = process.env.MARIN_FLOOD_USER_AGENT ?? "marin-flood-mcp-server/0.2 (public data prototype)";
@@ -57,6 +59,7 @@ function statusMessage(source: string, status: number): string {
 /** Throws unless the URL is HTTPS to an allowlisted host. */
 export function assertAllowed(source: string, url: URL): void {
   if (url.protocol !== "https:" || !ALLOWED_HOSTS.has(url.hostname)) {
+    audit({ event: "blocked_egress", source, host: url.hostname.slice(0, 100), protocol: url.protocol });
     throw new UpstreamError(source, null, `Blocked a request to ${url.hostname}: it is not on this server's list of approved data sources.`);
   }
 }

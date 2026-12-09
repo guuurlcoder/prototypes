@@ -33,6 +33,42 @@ NSA also names risks that this design avoids:
 - **Over-broad repository access, like the GitHub MCP case:** there are no credentials to over-grant.
 - **Tool-name collisions:** every tool has a unique `marin_flood_` prefix and nothing is loaded from registries at runtime.
 
+## Conformance with the Marin MCP security standard
+
+Measured against the draft [Marin MCP server security standard](../MCP-SECURITY-STANDARD.md). This is a self-assessment by the author, not an IST review. **Data tier: P (public).**
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| MCP-A1 owners | Exception (below) | `marin.yml` owner is TBD |
+| MCP-A2 inventory | Exception (below) | No County MCP inventory exists yet |
+| MCP-A3 `marin.yml` and SECURITY.md | Meets | `marin.yml` declares all eight services and `visitor-data`; this file |
+| MCP-B1 maintained SDK | Meets | Official MCP TypeScript SDK v2.5.0 |
+| MCP-B2 lockfile and scanning | Meets as configured | `package-lock.json`; Dependabot config; `npm audit` 0 vulnerabilities (2026-12-08). Organization scanning not checked |
+| MCP-B3 no secrets | Meets | The server uses no secrets |
+| MCP-B4 vulnerability tracking | Partly | Dependabot weekly; README pins MCP Inspector 0.14.1 or later. IST patch timelines not yet defined |
+| MCP-B5 IST code review | Exception (below) | About 1,800 lines including tests |
+| MCP-C1 to C7 tool design | Meets | `marin_flood_` prefix; all tools read-only with accurate annotations; no write tools; strict schemas reject unknown fields; address characters limited and escaped before the ArcGIS query; tools fixed at startup; `tools.manifest.json` checked by tests |
+| MCP-D1 to D5 boundaries | Meets | Tier P only; `ALLOWED_HOSTS` matches `marin.yml`; redirects refused; upstream URLs re-checked; hostname-only allowlist (no internal addresses reachable) |
+| MCP-E1 to E4 untrusted content | Meets | `cleanText` on all upstream text; server instructions say quoted content is data; no tool-call instructions in output; 8 MB upstream cap and capped lists |
+| MCP-F1 to F3 runtime | Meets with the recommended launch | Node `--permission` sandbox; timeouts, size, concurrency and rate limits; logs on stderr only |
+| MCP-G1 to G3 logging | Meets | Audit record per call with version and result hash; addresses hashed; distinct events for rate limits, blocked egress and suspected injection (no sign-in, so no auth events) |
+| MCP-G4 SIEM | Not applicable yet | Local stdio only. Required at hosting |
+| MCP-H1 to H4 answers | Meets | Sources and times in answers; 911 and AlertMarin named; errors carry no internals; partial answers when one source fails |
+| MCP-I1, I2 tests | Meets | `npm test`: every tool, bad input, allowlist, cleaning, rate limit, audit log, manifest, four known answers |
+| MCP-I3 CI | Exception (below) | Workflow written; does not run inside the prototypes folder |
+| MCP-W1 to W8 hosted | Not applicable | stdio only, no network listener |
+| MCP-S1 to S5 Tier S | Not applicable | Tier P |
+| MCP-J1 to J5 outside servers | Not applicable | Uses no other MCP servers |
+
+### Exceptions
+
+| Requirement | Reason | Risk | Owner | Approval | Expires |
+|---|---|---|---|---|---|
+| MCP-A1 | Prototype; owners not yet assigned | Low: public data, read-only | Author (interim) | Pending | Before any staff pilot |
+| MCP-A2 | The County MCP inventory does not exist yet | Low | IST | Pending | When the inventory is created |
+| MCP-B5 | IST review not yet requested | Medium until reviewed | Author | Pending | Before any staff pilot |
+| MCP-I3 | GitHub runs workflows only at a repository root; this lives in a subfolder of `prototypes` | Low: tests run locally before each change | Author | Pending | When moved to its own repository |
+
 ## Data handling
 
 - **What leaves the computer:** an address typed by a user goes to the county address layer and possibly the US Census geocoder. The resulting coordinates go to FEMA, NWS and county GIS. No other personal data is sent anywhere.

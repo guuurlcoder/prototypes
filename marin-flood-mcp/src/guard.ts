@@ -8,6 +8,7 @@
  */
 import { createHash } from "node:crypto";
 import { appendFileSync } from "node:fs";
+import { SERVER_NAME, SERVER_VERSION } from "./version.js";
 
 // ---------- untrusted text ----------
 
@@ -82,7 +83,7 @@ function loggableArgs(args: unknown): unknown {
 }
 
 export function audit(entry: Record<string, unknown>): void {
-  const line = JSON.stringify({ ts: new Date().toISOString(), server: "marin-flood-mcp-server", ...entry });
+  const line = JSON.stringify({ ts: new Date().toISOString(), server: SERVER_NAME, version: SERVER_VERSION, ...entry });
   console.error(`AUDIT ${line}`); // stderr: never stdout, which carries the MCP protocol
   if (AUDIT_FILE) {
     try {

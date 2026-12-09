@@ -30,4 +30,17 @@ assert.throws(() => assertAllowed("test", new URL("http://api.weather.gov/alerts
 assert.throws(() => assertAllowed("test", new URL("https://api.weather.gov.evil.com/")), /not on this server's list/);
 await assert.rejects(getJson("test", "https://169.254.169.254/latest/meta-data"), /not on this server's list/);
 
+// A blocked request is logged as its own security event (MCP-G3)
+const logged: string[] = [];
+const original = console.error;
+console.error = (...args: unknown[]) => void logged.push(args.join(" "));
+try {
+  assertAllowed("test", new URL("https://exfil.example.net/"));
+} catch {
+  // expected
+} finally {
+  console.error = original;
+}
+assert.ok(logged.some(l => l.includes('"event":"blocked_egress"') && l.includes("exfil.example.net")), "blocked egress should be audited");
+
 console.error("Guard tests passed");
